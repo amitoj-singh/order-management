@@ -11,5 +11,5 @@ import java.util.List;
 public interface OrderService {
     OrderResponseDto createOrder(OrderRequestDto requestDto);
 
-    Page<OrderResponseDto> getAllOrders(int page, int size);
+    List<OrderResponseDto> getAllOrders(int page, int size);
 }

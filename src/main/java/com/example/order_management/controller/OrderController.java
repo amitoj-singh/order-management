@@ -4,10 +4,11 @@ import com.example.order_management.dto.OrderRequestDto;
 import com.example.order_management.dto.OrderResponseDto;
 import com.example.order_management.service.OrderService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/orders")
@@ -25,11 +26,11 @@ public class OrderController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<OrderResponseDto>> getAllOrders(
+    public ResponseEntity<List<OrderResponseDto>> getAllOrders(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size
     ) {
-        Page<OrderResponseDto> orders = orderService.getAllOrders(page, size);
+        List<OrderResponseDto> orders = orderService.getAllOrders(page, size);
 
         return ResponseEntity.ok(orders);
     }

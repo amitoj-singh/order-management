@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -40,12 +41,14 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public Page<OrderResponseDto> getAllOrders(int page, int size) {
+    public List<OrderResponseDto> getAllOrders(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
 
         Page<Order> ordersPage = orderRepository.findAll(pageable);
 
-        return ordersPage.map(this::mapToResponseDto);
+        return ordersPage.getContent().stream()
+                .map(this::mapToResponseDto)
+                .collect(Collectors.toList());
     }
 
     private OrderResponseDto mapToResponseDto(final Order order) {
